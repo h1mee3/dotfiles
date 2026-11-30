@@ -1,0 +1,88 @@
+(defpoll time :interval "1s" "date '+%I:%M %p'")
+(defpoll date :interval "1m" "date '+%A, %B %d'")
+(defpoll workspace :interval "8s" "~/.config/eww/scripts/gworkspace_eww.py")
+
+(defwidget sidebar_widget []
+  (box :class "sidebar-container" :orientation "v" :space-evenly false :spacing 12
+    
+    ;; Header
+    (box :class "sidebar-header" :orientation "h" :space-evenly false
+      (box :class "header-text" :orientation "v" :space-evenly false :hexpand true
+        (label :class "header-time" :halign "start" :text time)
+        (label :class "header-date" :halign "start" :text date))
+      (button :class "close-btn" :valign "start" :onclick "eww close sidebar" "󰅖"))
+
+    (box :class "section-divider")
+
+    ;; Accounts Overview Pills (Clickable directly to inbox)
+    (box :class "accounts-bar" :orientation "h" :space-evenly false :spacing 6
+      (for acc in "${workspace.accounts}"
+        (eventbox :cursor "pointer" :onclick "~/.config/eww/scripts/open_url.sh '${acc.inbox_url}'"
+          (box :class "account-pill" :orientation "h" :space-evenly false :spacing 6
+            (label :class "account-name" :text "${acc.short}")
+            (label :class "account-unread-badge ${acc.unread > 0 ? 'unread-active' : ''}" :text "${acc.unread}")))))
+
+    ;; Calendar Section
+    (box :class "section-box" :orientation "v" :space-evenly false :spacing 6
+      (box :class "section-title-box" :orientation "h" :space-evenly false :spacing 8
+        (label :class "section-icon violet-icon" :text "󰃭")
+        (label :class "section-title" :text "CALENDAR"))
+      
+      (box :orientation "v" :space-evenly false :spacing 6 :visible "${workspace.has_events}"
+        (for ev in "${workspace.events}"
+          (eventbox :cursor "pointer" :onclick "~/.config/eww/scripts/open_url.sh '${ev.link}'"
+            (box :class "item-card ${ev.urgent == 'true' ? 'card-urgent' : ''}" :orientation "v" :space-evenly false :spacing 4
+              (box :orientation "h" :space-evenly false :spacing 8
+                (label :class "time-badge" :text "${ev.time}")
+                (label :class "item-title" :hexpand true :limit-width 22 :text "${ev.summary}"))
+              (box :orientation "h" :space-evenly false :spacing 6
+                (label :class "account-tag" :text "${ev.account}"))))))
+
+      (box :class "empty-state" :visible "${!workspace.has_events}"
+        (label :text "No upcoming meetings scheduled")))
+
+    ;; Gmail Section
+    (box :class "section-box" :orientation "v" :space-evenly false :spacing 6
+      (box :class "section-title-box" :orientation "h" :space-evenly false :spacing 8
+        (label :class "section-icon cyan-icon" :text "󰇮")
+        (label :class "section-title" :text "GMAIL")
+        (box :hexpand true)
+        (label :class "total-unread-badge" :text "${workspace.total_unread} unread"))
+      
+      (box :orientation "v" :space-evenly false :spacing 6 :visible "${workspace.has_emails}"
+        (for em in "${workspace.emails}"
+          (eventbox :cursor "pointer" :onclick "~/.config/eww/scripts/open_url.sh '${em.link}'"
+            (box :class "item-card ${em.is_unread == 'true' ? 'mail-unread-card' : ''}" :orientation "v" :space-evenly false :spacing 4
+              (box :orientation "h" :space-evenly false :spacing 8
+                (label :class "account-tag" :text "${em.account}")
+                (label :class "item-title" :halign "start" :hexpand true :limit-width 22 :text "${em.subject}"))
+              (label :class "item-sub" :halign "start" :limit-width 30 :text "${em.sender}")))))
+
+      (box :class "empty-state" :visible "${!workspace.has_emails}"
+        (label :text "Inbox zero")))
+
+    (box :class "section-divider")
+
+    ;; Quick Actions
+    (box :class "actions-row" :orientation "h" :space-evenly true :spacing 8
+      (button :class "action-btn" 
+              :onclick "bash -c 'python3 /home/hime/.local/share/gworkspace/src/cli.py sync-once && eww reload'" 
+              "󰑐 Sync")
+      (button :class "action-btn" 
+              :onclick "bash -c 'python3 /home/hime/.local/share/gworkspace/src/cli.py compose'" 
+              "󰛓 Compose")
+      (button :class "action-btn" 
+              :onclick "bash -c 'eww close sidebar && python3 /home/hime/.local/share/gworkspace/src/cli.py menu'" 
+              "󰍜 Menu"))))
+
+(defwindow sidebar
+  :monitor 0
+  :geometry (geometry :x "14px"
+                      :y "46px"
+                      :width "340px"
+                      :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-sidebar"
+  (sidebar_widget))

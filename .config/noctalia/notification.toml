@@ -1,0 +1,19 @@
+[notification]
+filter_order = ["google_workspace_spam", "google_workspace_mail"]
+
+[notification.filter.google_workspace_spam]
+enabled = true
+match = "Google Workspace"
+matches = ["Google Workspace", "gworkspace"]
+match_content = ".*([uU]nsubscribe|[dD]esuscrib|[pP]romoci[oóOÓ]n|[pP]romociones|[pP]romotion|[oO]ferta|[dD]escuento|[rR]ebaja|[lL]iquidaci[oóOÓ]n|[nN]ewsletter|[bB]olet[iíIÍ]n|[pP]ublicidad|[aA]dvertisement|[pP]atrocinad|[sS]ponsored|[fF]ree [sS]pins|[cC]asino|[aA]puestas?|[sS]orteo|[cC]rypto|[bB]itcoin|[aA]irdrop|[wW]inner|[gG]anador|[hH]as ganado|[sS]pecial [oO]ffer|[sS]pam|SPAM).*"
+show_toast = false
+save_history = false
+play_sound = false
+
+[notification.filter.google_workspace_mail]
+enabled = true
+match = "Google Workspace"
+matches = ["Google Workspace", "gworkspace"]
+show_toast = true
+save_history = true
+play_sound = true

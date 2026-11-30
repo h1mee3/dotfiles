@@ -1,0 +1,19 @@
+.local/nvim/lazy/
+__pycache__/
+*.pyc
+
+# Sensitive & runtime files
+.config/sunshine/credentials/
+.config/sunshine/sunshine_state.json
+.config/sunshine/sunshine.conf.backup
+.config/gtk-3.0/bookmarks
+.config/gtk-4.0/servers
+.local/share/recently-used.xbel
+.local/share/keyrings/
+.local/share/sddm/
+.ssh/
+**/*.pem
+**/*.key
+*.bak
+*.backup
+*.log

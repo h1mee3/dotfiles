@@ -1,0 +1,14 @@
+[Unit]
+Description=Hyprland Pacman Workspaces and Ghost Rainbow Sync for Noctalia
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.config/hypr/scripts/hypr-pacman-workspaces.py
+Restart=always
+RestartSec=2s
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

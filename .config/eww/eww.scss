@@ -1,0 +1,208 @@
+$fg-main:        #e0e2f5;
+$fg-muted:       #8a8fad;
+
+$cyan:           #48d0e0;
+$violet:         #8a5cf6;
+$rose:           #ec4899;
+
+window {
+  background-color: transparent;
+}
+
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.sidebar-container {
+  background-color: rgba(12, 14, 25, 0.55);
+  border: 1px solid rgba(138, 92, 246, 0.3);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.sidebar-header {
+  margin-bottom: 2px;
+}
+
+.header-time {
+  font-size: 26px;
+  font-weight: 800;
+  color: $fg-main;
+}
+
+.header-date {
+  font-size: 12px;
+  font-weight: 500;
+  color: $fg-muted;
+  margin-top: 2px;
+}
+
+.close-btn {
+  font-size: 15px;
+  color: $fg-muted;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background-color: rgba(236, 72, 153, 0.2);
+  color: $rose;
+}
+
+.section-divider {
+  min-height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: 2px 0;
+}
+
+/* Account Overview Bar */
+.accounts-bar {
+  margin: 2px 0 4px 0;
+}
+
+.account-pill {
+  background-color: rgba(22, 24, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.account-pill:hover {
+  border-color: $violet;
+}
+
+.account-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: $fg-main;
+}
+
+.account-unread-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: $fg-muted;
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+
+.account-unread-badge.unread-active {
+  color: $cyan;
+  background-color: rgba(72, 208, 224, 0.18);
+}
+
+/* Section Titles */
+.section-icon {
+  font-size: 14px;
+}
+
+.violet-icon {
+  color: $violet;
+}
+
+.cyan-icon {
+  color: $cyan;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: $fg-muted;
+}
+
+.total-unread-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: $cyan;
+  background-color: rgba(72, 208, 224, 0.14);
+  border: 1px solid rgba(72, 208, 224, 0.35);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* Cards */
+.item-card {
+  background-color: rgba(22, 24, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 9px 12px;
+  transition: all 0.2s ease;
+}
+
+.item-card:hover {
+  background-color: rgba(30, 32, 56, 0.65);
+  border-color: rgba(138, 92, 246, 0.45);
+}
+
+.mail-unread-card {
+  border-left: 3px solid $cyan;
+}
+
+.card-urgent {
+  border: 1px solid rgba(236, 72, 153, 0.6);
+  background-color: rgba(236, 72, 153, 0.15);
+}
+
+.time-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(72, 208, 224, 0.16);
+  color: $cyan;
+  border: 1px solid rgba(72, 208, 224, 0.3);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.account-tag {
+  font-size: 9px;
+  font-weight: 600;
+  background-color: rgba(138, 92, 246, 0.18);
+  color: $violet;
+  border: 1px solid rgba(138, 92, 246, 0.3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.item-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: $fg-main;
+}
+
+.item-sub {
+  font-size: 10px;
+  color: $fg-muted;
+}
+
+.empty-state {
+  padding: 8px 12px;
+  font-size: 11px;
+  color: $fg-muted;
+  font-style: italic;
+}
+
+/* Actions */
+.actions-row {
+  margin-top: 2px;
+}
+
+.action-btn {
+  font-size: 11px;
+  font-weight: 600;
+  background-color: rgba(22, 24, 42, 0.5);
+  color: $fg-main;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 4px;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: rgba(138, 92, 246, 0.45);
+  border-color: $violet;
+  color: #ffffff;
+}

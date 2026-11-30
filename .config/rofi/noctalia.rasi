@@ -1,0 +1,89 @@
+* {
+    bg-col:           #0b0c15f0;
+    bg-surface:       #141526;
+    bg-elevated:      #1e2038;
+    fg-main:          #e0e2f5;
+    fg-muted:         #7a7f9d;
+    cyan:             #48d0e0;
+    violet:           #8a5cf6;
+    rose:             #ec4899;
+
+    background-color: transparent;
+    text-color:       @fg-main;
+    font:             "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width:            620px;
+    border:           2px;
+    border-color:     @violet;
+    border-radius:    14px;
+    background-color: @bg-col;
+    padding:          0px;
+}
+
+mainbox {
+    background-color: transparent;
+    padding:          16px;
+    children:         [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: @bg-surface;
+    border-radius:    8px;
+    padding:          6px 10px;
+    margin:           0px 0px 12px 0px;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: @violet;
+    padding:          4px 10px;
+    text-color:       #0b0c15;
+    border-radius:    6px;
+    margin:           0px 8px 0px 0px;
+}
+
+entry {
+    background-color:  transparent;
+    text-color:        @fg-main;
+    placeholder:       "Select shell...";
+    placeholder-color: @fg-muted;
+    vertical-align:    0.5;
+}
+
+listview {
+    background-color: transparent;
+    columns:          1;
+    lines:            5;
+    spacing:          6px;
+    cycle:            false;
+    scrollbar:        false;
+}
+
+element {
+    background-color: transparent;
+    padding:          10px 14px;
+    border-radius:    8px;
+    text-color:       @fg-main;
+    children:         [ "element-icon", "element-text" ];
+}
+
+element selected {
+    background-color: @bg-elevated;
+    text-color:       @cyan;
+    border:           1px;
+    border-color:     @cyan;
+}
+
+element-icon {
+    size:             24px;
+    background-color: transparent;
+    margin:           0px 10px 0px 0px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}

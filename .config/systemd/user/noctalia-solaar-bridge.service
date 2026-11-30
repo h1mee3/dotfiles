@@ -1,0 +1,14 @@
+[Unit]
+Description=Noctalia Solaar Bridge (UPower Mouse Battery Proxy)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.config/noctalia/scripts/noctalia-solaar-bridge.py
+Restart=always
+RestartSec=2s
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

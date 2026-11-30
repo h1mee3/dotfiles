@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Noctalia wrapper: sets DBUS_SYSTEM_BUS_ADDRESS if noctalia-solaar-bridge is active
+SOCKET_PATH="/run/user/$(id -u)/noctalia-system-bus.sock"
+if [ -S "$SOCKET_PATH" ]; then
+    export DBUS_SYSTEM_BUS_ADDRESS="unix:path=$SOCKET_PATH"
+fi
+if [ -x "$HOME/.local/lib/noctalia/noctalia" ]; then
+    exec "$HOME/.local/lib/noctalia/noctalia" "$@"
+fi
+exec /usr/bin/noctalia "$@"

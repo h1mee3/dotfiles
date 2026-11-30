@@ -1,0 +1,44 @@
+[bar.default]
+position = "left"
+enabled = true
+thickness = 44
+capsule = true
+capsule_fill = "surface_variant"
+capsule_opacity = 0.88
+capsule_radius = 16.0
+capsule_border = "outline"
+padding = 10
+widget_spacing = 8
+
+start = [
+  "workspaces",
+  "sysmon"
+]
+center = [
+  "clock"
+]
+end = [
+  "tray",
+  "notifications",
+  "volume",
+  "control-center"
+]
+
+[shell]
+font_family = "JetBrainsMonoNL Nerd Font"
+
+[widget.workspaces]
+style = "minimal"
+label_source = "name"
+show_labels = true
+focused_color = "#e4df4a"
+occupied_color = "#48d0e0"
+empty_color = "#ffffff"
+urgent_color = "#ec4899"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_usage"
+font_scale = 0.75
+visualization = "none"
+

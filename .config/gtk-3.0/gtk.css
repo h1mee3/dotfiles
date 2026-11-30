@@ -1,0 +1,85 @@
+/* Noctalia GTK 3 & Libadwaita Overrides */
+@define-color accent_color #8a5cf6;
+@define-color accent_bg_color #8a5cf6;
+@define-color accent_fg_color #ffffff;
+
+@define-color window_bg_color #0b0c15;
+@define-color window_fg_color #e0e2f5;
+
+@define-color view_bg_color #0b0c15;
+@define-color view_fg_color #e0e2f5;
+
+@define-color headerbar_bg_color #141526;
+@define-color headerbar_fg_color #e0e2f5;
+@define-color headerbar_border_color #1e2038;
+@define-color headerbar_backdrop_color #0b0c15;
+
+@define-color card_bg_color #141526;
+@define-color card_fg_color #e0e2f5;
+
+@define-color popover_bg_color #141526;
+@define-color popover_fg_color #e0e2f5;
+
+@define-color dialog_bg_color #141526;
+@define-color dialog_fg_color #e0e2f5;
+
+/* GTK3 Classic Compatibility */
+@define-color theme_bg_color #0b0c15;
+@define-color theme_fg_color #e0e2f5;
+@define-color theme_base_color #0b0c15;
+@define-color theme_text_color #e0e2f5;
+@define-color theme_selected_bg_color #8a5cf6;
+@define-color theme_selected_fg_color #ffffff;
+@define-color insensitive_bg_color #141526;
+@define-color insensitive_fg_color #7a7f9d;
+@define-color borders #1e2038;
+
+window, dialog {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar {
+    background-color: @headerbar_bg_color;
+    border-bottom: 1px solid @headerbar_border_color;
+    color: @headerbar_fg_color;
+}
+
+entry {
+    background-color: #141526;
+    color: #e0e2f5;
+    border: 1px solid #1e2038;
+    border-radius: 6px;
+}
+
+entry:focus {
+    border-color: #8a5cf6;
+}
+
+button {
+    background-color: #141526;
+    color: #e0e2f5;
+    border: 1px solid #1e2038;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #1e2038;
+    border-color: #8a5cf6;
+}
+
+button:active {
+    background-color: #8a5cf6;
+    color: #ffffff;
+}
+
+scrollbar slider {
+    background-color: #1e2038;
+    border-radius: 8px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: #8a5cf6;
+}

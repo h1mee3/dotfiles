@@ -1,0 +1,28 @@
+font=JetBrainsMono Nerd Font 10
+width=360
+height=140
+margin=12
+padding=12
+border-size=2
+border-radius=8
+
+background-color=#0b0c15fa
+text-color=#e0e2f5
+border-color=#8a5cf6
+progress-color=over #48d0e0
+
+default-timeout=6000
+ignore-timeout=0
+format=<b>%s</b>\n%b
+
+[urgency=low]
+border-color=#1e2038
+default-timeout=4000
+
+[urgency=normal]
+border-color=#8a5cf6
+
+[urgency=high]
+border-color=#ec4899
+text-color=#ffffff
+default-timeout=0
